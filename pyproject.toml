@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-farazsms"
+version = "1.0.0"
+description = "Official Django integration and Python client for the Faraz SMS web service (simple SMS, pattern/OTP, balance, lines)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Faraz SMS", email = "ghaffari273@gmail.com" },
+]
+maintainers = [
+  { name = "Faraz SMS", email = "ghaffari273@gmail.com" },
+]
+requires-python = ">=3.9"
+dependencies = [
+  "Django>=4.2",
+]
+keywords = ["django", "farazsms", "faraz-sms", "sms", "otp", "pattern", "iran"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.0",
+  "Framework :: Django :: 5.1",
+  "Framework :: Django :: 5.2",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://farazsms.com"
+Documentation = "https://docs.farazsms.com"
+"Web Service Reference" = "https://panel.iranpayamak.com/web-service/docs"
+Repository = "https://github.com/ghaffari273/django-farazsms"
+Issues = "https://github.com/ghaffari273/django-farazsms/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build", "twine"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+django_farazsms = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
