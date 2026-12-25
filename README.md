@@ -120,7 +120,7 @@ python -m build
 
 - Website: <https://farazsms.com>
 - Documentation: <https://docs.farazsms.com>
-- Web service reference: <https://panel.iranpayamak.com/web-service/docs>
+- Web service reference: <https://docs.farazsms.com>
 
 ## License
 

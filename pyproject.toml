@@ -45,7 +45,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://farazsms.com"
 Documentation = "https://docs.farazsms.com"
-"Web Service Reference" = "https://panel.iranpayamak.com/web-service/docs"
+"Web Service Reference" = "https://docs.farazsms.com"
 Repository = "https://github.com/ghaffari273/django-farazsms"
 Issues = "https://github.com/ghaffari273/django-farazsms/issues"
 
