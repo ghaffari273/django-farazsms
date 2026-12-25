@@ -7,7 +7,7 @@ Official **Django** integration and Python client for the [Faraz SMS](https://fa
 - Shortcuts: `send_sms`, `send_pattern`, `send_otp`, `get_balance`, `get_lines`
 - No HTTP dependency (standard-library `urllib`), typed exceptions, Python 3.9+, Django 4.2+
 
-The package talks to the official Faraz SMS REST API at `https://api.iranpayamak.com`
+The package talks to the official Faraz SMS REST API at `https://api.farazsms.com`
 using the `Api-Key: <YOUR_API_KEY>` header and JSON bodies.
 
 ## Installation
@@ -27,7 +27,7 @@ Sign in to your Faraz SMS panel and create a key under **«خدمات و وب‌
 FARAZSMS_API_KEY = os.environ["FARAZSMS_API_KEY"]
 FARAZSMS_LINE_NUMBER = "90008361"      # default sender line
 FARAZSMS_NUMBER_FORMAT = "english"     # "english" (default) or "persian"
-FARAZSMS_BASE_URL = "https://api.iranpayamak.com"  # optional
+FARAZSMS_BASE_URL = "https://api.farazsms.com"  # optional
 FARAZSMS_TIMEOUT = 30                  # optional, seconds
 ```
 
