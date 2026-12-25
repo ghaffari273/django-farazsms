@@ -28,7 +28,7 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(client.api_key, "settings-key")
         self.assertEqual(client.line_number, "90008361")
         self.assertEqual(client.number_format, "persian")
-        self.assertEqual(client.base_url, "https://api.iranpayamak.com")
+        self.assertEqual(client.base_url, "https://api.farazsms.com")
 
     @override_settings(FARAZSMS_BASE_URL="https://example.test", FARAZSMS_TIMEOUT=5)
     def test_base_url_and_timeout_from_settings(self):
@@ -66,7 +66,7 @@ class ShortcutTests(unittest.TestCase):
             res = send_sms("09120000000", "hello")
         self.assertEqual(res["data"]["id"], 3)
         method, url, headers, body = calls[0]
-        self.assertEqual(url, "https://api.iranpayamak.com/ws/v1/sms/simple")
+        self.assertEqual(url, "https://api.farazsms.com/ws/v1/sms/simple")
         self.assertEqual(headers["Api-Key"], "settings-key")
         self.assertEqual(body["recipients"], ["09120000000"])
         self.assertEqual(body["number_format"], "persian")
@@ -78,7 +78,7 @@ class ShortcutTests(unittest.TestCase):
         self.assertEqual(len(res["otp"]), 5)
         self.assertTrue(res["otp"].isdigit())
         method, url, headers, body = calls[0]
-        self.assertEqual(url, "https://api.iranpayamak.com/ws/v1/sms/pattern")
+        self.assertEqual(url, "https://api.farazsms.com/ws/v1/sms/pattern")
         self.assertEqual(body["code"], "PATTERN1")
         self.assertEqual(body["attributes"], {"code": res["otp"]})
         self.assertEqual(body["line_number"], "90008361")

@@ -5,7 +5,7 @@ Settings (all optional except ``FARAZSMS_API_KEY``):
 * ``FARAZSMS_API_KEY`` — API key sent as the ``Api-Key`` header (required).
 * ``FARAZSMS_LINE_NUMBER`` — default sender line.
 * ``FARAZSMS_NUMBER_FORMAT`` — ``"english"`` (default) or ``"persian"``.
-* ``FARAZSMS_BASE_URL`` — defaults to ``https://api.iranpayamak.com``.
+* ``FARAZSMS_BASE_URL`` — defaults to ``https://api.farazsms.com``.
 * ``FARAZSMS_TIMEOUT`` — request timeout in seconds (default 30).
 """
 

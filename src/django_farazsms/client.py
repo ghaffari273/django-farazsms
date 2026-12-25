@@ -1,6 +1,6 @@
 """HTTP client for the official Faraz SMS REST API.
 
-Base URL: ``https://api.iranpayamak.com``
+Base URL: ``https://api.farazsms.com``
 Authentication: ``Api-Key: <YOUR_API_KEY>`` header
 Body: JSON (``Content-Type: application/json``)
 """
@@ -20,7 +20,7 @@ from .exceptions import (
     FarazSmsNetworkError,
 )
 
-DEFAULT_BASE_URL = "https://api.iranpayamak.com"
+DEFAULT_BASE_URL = "https://api.farazsms.com"
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_NUMBER_FORMAT = "english"
 NUMBER_FORMATS = ("english", "persian")
@@ -76,7 +76,7 @@ class FarazSmsClient:
         api_key: API key created in the panel (sent as the ``Api-Key`` header).
         line_number: Default sender line used when a call omits ``line_number``.
         number_format: Default digit format, ``"english"`` or ``"persian"``.
-        base_url: API base URL. Defaults to ``https://api.iranpayamak.com``.
+        base_url: API base URL. Defaults to ``https://api.farazsms.com``.
         timeout: Request timeout in seconds.
         transport: Optional custom transport (for tests).
     """

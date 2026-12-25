@@ -20,7 +20,7 @@ class SendSimpleTests(unittest.TestCase):
         res = client.send_simple("hello", ["09120000000", "09120000002"])
         call = t.last
         self.assertEqual(call["method"], "POST")
-        self.assertEqual(call["url"], "https://api.iranpayamak.com/ws/v1/sms/simple")
+        self.assertEqual(call["url"], "https://api.farazsms.com/ws/v1/sms/simple")
         self.assertEqual(call["headers"]["Api-Key"], "test-key")
         self.assertEqual(call["headers"]["Content-Type"], "application/json")
         self.assertEqual(call["headers"]["Accept"], "application/json")
@@ -86,7 +86,7 @@ class SendPatternTests(unittest.TestCase):
         t = FakeTransport()
         client = FarazSmsClient("k", line_number="50002178584000", number_format="persian", transport=t)
         client.send_pattern("SJ3FgPrE0C", "09120000000", {"var1": 1, "var2": "2"})
-        self.assertEqual(t.last["url"], "https://api.iranpayamak.com/ws/v1/sms/pattern")
+        self.assertEqual(t.last["url"], "https://api.farazsms.com/ws/v1/sms/pattern")
         self.assertEqual(t.last["method"], "POST")
         self.assertEqual(
             t.last["body"],
@@ -132,7 +132,7 @@ class AccountTests(unittest.TestCase):
         client = FarazSmsClient("k", transport=t)
         res = client.get_balance()
         self.assertEqual(t.last["method"], "GET")
-        self.assertEqual(t.last["url"], "https://api.iranpayamak.com/ws/v1/account/balance")
+        self.assertEqual(t.last["url"], "https://api.farazsms.com/ws/v1/account/balance")
         self.assertIsNone(t.last["body"])
         self.assertNotIn("Content-Type", t.last["headers"])
         self.assertEqual(res["data"]["balanceAmount"], 5000)
@@ -141,11 +141,11 @@ class AccountTests(unittest.TestCase):
         t = FakeTransport(body={"status": "success", "data": [], "message": ""})
         client = FarazSmsClient("k", transport=t)
         client.get_lines()
-        self.assertEqual(t.last["url"], "https://api.iranpayamak.com/ws/v1/lines/accessible")
+        self.assertEqual(t.last["url"], "https://api.farazsms.com/ws/v1/lines/accessible")
         client.get_lines(search="021 000", is_dedicated=True)
         self.assertEqual(
             t.last["url"],
-            "https://api.iranpayamak.com/ws/v1/lines/accessible?search=021+000&is_dedicated=1",
+            "https://api.farazsms.com/ws/v1/lines/accessible?search=021+000&is_dedicated=1",
         )
 
     def test_custom_base_url(self):
